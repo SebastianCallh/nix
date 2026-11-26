@@ -72,6 +72,15 @@ in
               { name = "pyright"; }
             ];
           }
+          {
+            # marksman has no formatting support, so :format needs an
+            # external formatter. mdformat reads stdin when given "-".
+            name = "markdown";
+            formatter = {
+              command = "${pkgs.mdformat}/bin/mdformat";
+              args = [ "-" ];
+            };
+          }
         ];
       };
     };
