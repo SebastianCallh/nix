@@ -21,6 +21,14 @@ in
         marksman
         vscode-json-languageserver
         lazygit
+
+        # Helix's built-in languages.toml already wires these up by binary
+        # name, so installing them is enough.
+        yaml-language-server # yaml, docker-compose
+        helm-ls # helm templates (helm_ls)
+        taplo # toml
+        dockerfile-language-server # dockerfile (docker-langserver)
+        docker-compose-language-service # docker-compose
       ];
     
       settings = {
@@ -71,6 +79,16 @@ in
               }
               { name = "pyright"; }
             ];
+          }
+          {
+            # nil (from corepackages) gives diagnostics and completion but
+            # has no formatter of its own. "-" makes nixfmt read stdin.
+            name = "nix";
+            auto-format = false;
+            formatter = {
+              command = "${pkgs.nixfmt}/bin/nixfmt";
+              args = [ "-" ];
+            };
           }
           {
             # marksman has no formatting support, so :format needs an
