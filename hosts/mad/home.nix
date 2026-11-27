@@ -31,6 +31,17 @@ in
     };
   };
 
+  styling.fonts = {
+    sansSerif = {
+      package = pkgs.nerd-fonts.iosevka;
+      name = "Iosevka Nerd Font Propo";
+    };
+    monospace = {
+      package = pkgs.nerd-fonts.iosevka;
+      name = "Iosevka Nerd Font Mono";
+    };
+  };
+
   git = {
     userEmail = "sebastian.callh@gmail.com";
     enableDelta = true;

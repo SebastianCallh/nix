@@ -16,11 +16,28 @@
     in
     {
       options.styling = with lib; {
-        monospaceFont = mkOption {
-          readOnly = true;
-          type = types.str;
-          default = "FiraCode Nerd Font Mono";
-        };
+        fonts =
+          let
+            fontOption = default: mkOption {
+              type = types.submodule {
+                options = {
+                  package = mkOption { type = types.package; };
+                  name = mkOption { type = types.str; };
+                };
+              };
+              inherit default;
+            };
+          in
+          {
+            sansSerif = fontOption {
+              package = pkgs.dejavu_fonts;
+              name = "DejaVu Sans";
+            };
+            monospace = fontOption {
+              package = pkgs.nerd-fonts.fira-code;
+              name = "FiraCode Nerd Font Mono";
+            };
+          };
         
         theme = mkOption {
           type = types.str;
@@ -64,15 +81,8 @@
               name = "DejaVu Serif";
             };
     
-            sansSerif = {
-              package = pkgs.dejavu_fonts;
-              name = "DejaVu Sans";
-            };
-    
-            monospace = {
-              package = pkgs.nerd-fonts.fira-code;
-              name = cfg.monospaceFont;
-            };
+            sansSerif = cfg.fonts.sansSerif;
+            monospace = cfg.fonts.monospace;
     
             emoji = {
               package = pkgs.noto-fonts-color-emoji;
