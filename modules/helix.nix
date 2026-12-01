@@ -17,7 +17,8 @@ in
       defaultEditor = true;
       extraPackages = with pkgs; [
         ruff
-        pyright
+        uv
+        ty # used when the project does not lock its own ty
         marksman
         vscode-json-languageserver
         lazygit
@@ -67,7 +68,15 @@ in
           command = "${pkgs.ruff}/bin/ruff";
           args = ["server"];
         };
-    
+
+        # ty comes from the project's uv.lock, so the editor runs the checker
+        # version CI runs, against the .venv of the checkout it was opened in.
+        # Projects without ty in their lock fall back to the ty on PATH.
+        language-server.ty = {
+          command = "uv";
+          args = ["run" "--no-sync" "ty" "server"];
+        };
+
         language = [
           {
             name = "python";
@@ -77,7 +86,7 @@ in
                 name = "ruff";
                 only-features = ["format" "diagnostics"];
               }
-              { name = "pyright"; }
+              { name = "ty"; }
             ];
           }
           {
