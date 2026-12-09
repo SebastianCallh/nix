@@ -143,7 +143,7 @@
               config.flake.modules.nixos.herdr
               config.flake.modules.nixos.helix
               config.flake.modules.nixos.datagrip
-              config.flake.modules.nixos.dataspell
+              config.flake.modules.nixos.pycharm
             ]
             # The whole compositor-and-shell decision, two words. Order
             # matters: the compositor contributes its niri nodes before the

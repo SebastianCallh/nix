@@ -6,10 +6,10 @@
         environment.systemPackages = [ pkgs.jetbrains.datagrip ];
       };
 
-    dataspell =
+    pycharm =
       { pkgs, ... }:
       {
-        environment.systemPackages = [ pkgs.jetbrains.dataspell ];
+        environment.systemPackages = [ pkgs.jetbrains.pycharm ];
       };
   };
 }
