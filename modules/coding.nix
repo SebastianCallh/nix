@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 {
   flake.modules = {
     nixos.coding = {
@@ -19,7 +19,10 @@
           glib
         ];
 
-        programs.claude-code.enable = true;
+        programs.claude-code = {
+          enable = true;
+          package = inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        };
         programs.gh.enable = true;
       };
   };

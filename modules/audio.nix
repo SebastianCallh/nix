@@ -6,7 +6,10 @@ in
   flake.modules.nixos.audio =
     { pkgs, ... }:
     {
-      environment.systemPackages = [ pkgs.pavucontrol ];
+      environment.systemPackages = [
+        pkgs.pavucontrol
+        pkgs.pipewire.jack # provides pw-jack
+      ];
 
       services.pulseaudio.enable = false;
 
@@ -15,7 +18,6 @@ in
         alsa.enable = true;
         alsa.support32Bit = true;
         pulse.enable = true;
-        jack.enable = true;
         wireplumber.enable = true;
       };
 
